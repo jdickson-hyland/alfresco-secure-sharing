@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webscript>
+    <shortname>Resolve Secure Share Link</shortname>
+    <description>Resolves a share link by token, validates access credentials for secure links, and returns document metadata. No Alfresco authentication required.</description>
+    <url>/api/secure-sharing/share-links/{token}</url>
+    <authentication>none</authentication>
+    <transaction>required</transaction>
+    <format default="json">argument</format>
+</webscript>

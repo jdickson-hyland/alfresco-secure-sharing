@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webscript>
+    <shortname>Create Secure Share Link</shortname>
+    <description>Creates a tokenised, expiring share link for an Alfresco node. Supports public and email-restricted (secure) access with optional one-time use.</description>
+    <url>/api/secure-sharing/share-links</url>
+    <authentication>user</authentication>
+    <transaction>required</transaction>
+    <format default="json">argument</format>
+</webscript>
