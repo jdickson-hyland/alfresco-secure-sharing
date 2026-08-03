@@ -38,4 +38,7 @@ tmp/
 *.DS_Store
 
 # claude
-.claude
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
