@@ -1,8 +1,8 @@
-package org.hyland.securesharing.service;
+package org.alfresco.securesharing.service;
 
 import org.alfresco.service.cmr.repository.NodeRef;
-import org.hyland.securesharing.model.ShareLink;
-import org.hyland.securesharing.model.ShareLinkRequest;
+import org.alfresco.securesharing.model.ShareLink;
+import org.alfresco.securesharing.model.ShareLinkRequest;
 
 /**
  * Service for creating and resolving secure document share links.

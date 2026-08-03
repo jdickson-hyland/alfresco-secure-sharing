@@ -1,12 +1,12 @@
-package org.hyland.securesharing;
+package org.alfresco.securesharing;
 
 import org.alfresco.service.cmr.repository.NodeRef;
 import org.alfresco.service.cmr.repository.StoreRef;
-import org.hyland.securesharing.model.ShareLink;
-import org.hyland.securesharing.model.ShareLinkRequest;
-import org.hyland.securesharing.service.SecureShareService;
-import org.hyland.securesharing.service.SecureSharingException;
-import org.hyland.securesharing.webscript.CreateShareLinkWebScript;
+import org.alfresco.securesharing.model.ShareLink;
+import org.alfresco.securesharing.model.ShareLinkRequest;
+import org.alfresco.securesharing.service.SecureShareService;
+import org.alfresco.securesharing.service.SecureSharingException;
+import org.alfresco.securesharing.webscript.CreateShareLinkWebScript;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.ArgumentCaptor;

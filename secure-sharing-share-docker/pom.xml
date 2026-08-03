@@ -2,14 +2,14 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <artifactId>alfresco-secure-sharing-share-docker</artifactId>
-    <name>Alfresco Share Docker Module</name>
-    <description>Share Docker Module to generate the final Docker image</description>
+    <artifactId>secure-sharing-share-docker</artifactId>
+    <name>Secure Sharing - Share Docker Image</name>
+    <description>Builds the custom Share Docker image bundling the Secure Sharing UI extension.</description>
     <packaging>jar</packaging>
 
     <parent>
-        <groupId>org.hyland</groupId>
-        <artifactId>alfresco-secure-sharing</artifactId>
+        <groupId>org.alfresco</groupId>
+        <artifactId>secure-sharing</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
 
@@ -18,8 +18,8 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.hyland</groupId>
-            <artifactId>alfresco-secure-sharing-share</artifactId>
+            <groupId>org.alfresco</groupId>
+            <artifactId>secure-sharing-share</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
     </dependencies>

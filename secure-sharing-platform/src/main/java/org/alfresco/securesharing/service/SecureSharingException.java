@@ -1,4 +1,4 @@
-package org.hyland.securesharing.service;
+package org.alfresco.securesharing.service;
 
 /**
  * Typed exception hierarchy for secure sharing error cases.

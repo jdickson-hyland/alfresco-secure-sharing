@@ -1,12 +1,12 @@
-package org.hyland.securesharing.webscript;
+package org.alfresco.securesharing.webscript;
 
 import org.alfresco.service.cmr.repository.NodeRef;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.hyland.securesharing.model.ShareLink;
-import org.hyland.securesharing.model.ShareLinkRequest;
-import org.hyland.securesharing.service.SecureShareService;
-import org.hyland.securesharing.service.SecureSharingException;
+import org.alfresco.securesharing.model.ShareLink;
+import org.alfresco.securesharing.model.ShareLinkRequest;
+import org.alfresco.securesharing.service.SecureShareService;
+import org.alfresco.securesharing.service.SecureSharingException;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -41,10 +41,19 @@ public class CreateShareLinkWebScript extends DeclarativeWebScript {
 
     @Override
     public Map<String, Object> executeImpl(WebScriptRequest req, Status status, Cache cache) {
+        logger.debug("POST /api/secure-sharing/share-links received");
         ShareLinkRequest request = parseRequest(req, status);
         if (request == null) {
+            logger.debug("Request parsing failed: code=" + status.getCode() + ", message=" + status.getMessage());
             return buildErrorModel(status);
         }
+
+        logger.debug("Parsed request: nodeRef=" + request.getNodeRef()
+                + ", accessType=" + request.getAccessType()
+                + ", expiryDays=" + request.getExpiryDays()
+                + ", expiryHours=" + request.getExpiryHours()
+                + ", oneTimeUse=" + request.isOneTimeUse()
+                + ", allowedEmails=" + request.getAllowedEmails());
 
         NodeRef nodeRef;
         try {
@@ -52,12 +61,17 @@ public class CreateShareLinkWebScript extends DeclarativeWebScript {
         } catch (Exception e) {
             status.setCode(Status.STATUS_BAD_REQUEST);
             status.setMessage("Invalid nodeRef format: " + request.getNodeRef());
+            logger.debug("Invalid nodeRef format: " + request.getNodeRef());
             return buildErrorModel(status);
         }
 
         try {
             ShareLink link = secureShareService.createShareLink(nodeRef, request);
             status.setCode(Status.STATUS_CREATED);
+            logger.debug("Create share link response [201]: token=" + link.getToken()
+                    + ", shareUrl=" + link.getShareUrl()
+                    + ", expiryDate=" + link.getExpiryDate()
+                    + ", documentName=" + link.getDocumentName());
             return buildSuccessModel(link);
         } catch (SecureSharingException e) {
             return handleServiceException(e, status);

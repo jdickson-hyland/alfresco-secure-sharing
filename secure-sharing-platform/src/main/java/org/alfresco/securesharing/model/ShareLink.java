@@ -1,4 +1,4 @@
-package org.hyland.securesharing.model;
+package org.alfresco.securesharing.model;
 
 import java.io.Serializable;
 import java.util.ArrayList;

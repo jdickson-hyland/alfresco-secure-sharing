@@ -1,6 +1,6 @@
 # Secure Document Sharing API
 
-The `alfresco-secure-sharing-platform` module exposes a REST API for generating and resolving tokenised, expiring share links for Alfresco content nodes.
+The `secure-sharing-platform` module exposes a REST API for generating and resolving tokenised, expiring share links for Alfresco content nodes.
 
 ## Features
 
@@ -150,15 +150,33 @@ For a full clean build:
 ./run.sh build_start
 ```
 
-The JAR is assembled under `alfresco-secure-sharing-platform/target/` and added to the Docker image via `alfresco-secure-sharing-platform-docker`.
+The JAR is assembled under `secure-sharing-platform/target/` and added to the Docker image via `secure-sharing-platform-docker`.
 
-### Running unit tests only
+## Testing
+
+### Unit tests
+
+Fast, in-JVM tests (JUnit + Mockito) covering the service and web script layers of the platform module:
 
 ```bash
-mvn test -pl alfresco-secure-sharing-platform
+mvn test -pl secure-sharing-platform
 ```
 
-# Alfresco AIO Project - SDK 4.11.0
+### Integration tests
+
+In-container tests that exercise `SecureShareService` against a live ACS repository — creating real nodes and driving the create/resolve/revoke flow. They live in `secure-sharing-integration-tests` (`SecureShareServiceIT`) and require a running Docker environment.
+
+```bash
+# Full cycle: build, start containers, run the ITs, then stop
+./run.sh build_test
+
+# ...or against an already-running environment (./run.sh start first)
+./run.sh test
+```
+
+---
+
+## Local development environment (Alfresco SDK 4.11.0 AIO)
 
 This is an All-In-One (AIO) project for Alfresco SDK 4.11.0.
 
@@ -183,26 +201,5 @@ All the services of the project are now run as docker containers. The run script
  * `reload_share`. Build the Share module, recreate the Share docker image and restart the Share container.
  * `reload_acs`. Build the ACS module, recreate the ACS docker image and restart the ACS container.
  * `build_test`. Build the whole project, recreate the ACS and Share docker images, start the dockerised environment, execute the integration tests from the
- `integration-tests` module and stop the environment.
+ `secure-sharing-integration-tests` module and stop the environment.
  * `test`. Execute the integration tests (the environment must be already started).
-
-# Few things to notice
-
- * No parent pom
- * No WAR projects, the jars are included in the custom docker images
- * No runner project - the Alfresco environment is now managed through [Docker](https://www.docker.com/)
- * Standard JAR packaging and layout
- * Works seamlessly with Eclipse and IntelliJ IDEA
- * JRebel for hot reloading, JRebel maven plugin for generating rebel.xml [JRebel integration documentation]
- * AMP as an assembly
- * Persistent test data through restart thanks to the use of Docker volumes for ACS, ASS and database data
- * Integration tests module to execute tests against the final environment (dockerised)
- * Resources loaded from META-INF
- * Web Fragment (this includes a sample servlet configured via web fragment)
-
-# TODO
-
-  * Abstract assembly into a dependency so we don't have to ship the assembly in the archetype
-  * Functional/remote unit tests
-
----

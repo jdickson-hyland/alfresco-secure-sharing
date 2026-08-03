@@ -8,10 +8,7 @@
 <#else>
 {
   "token": "${link.token?json_string}",
-  "shareUrl": "${(link.token?has_content)?then(
-    sysAdminParams.alfrescoScheme + '://' + sysAdminParams.alfrescoHost + ':' + sysAdminParams.alfrescoPort?c + '/' + sysAdminParams.alfrescoContext + '/service/api/secure-sharing/share-links/' + link.token,
-    ''
-  )}",
+  "shareUrl": "${(link.shareUrl!'')?json_string}",
   "nodeRef": "${link.nodeRef?json_string}",
   "documentName": "${(link.documentName!'')?json_string}",
   "accessType": "${link.accessType?json_string}",

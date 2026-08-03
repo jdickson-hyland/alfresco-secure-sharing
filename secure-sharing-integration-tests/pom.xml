@@ -2,15 +2,15 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <artifactId>alfresco-secure-sharing-integration-tests</artifactId>
-    <name>Integration Tests Module</name>
-    <description>Integration Tests module for in-container integration testing - part of AIO - SDK 4.11.0</description>
+    <artifactId>secure-sharing-integration-tests</artifactId>
+    <name>Secure Sharing - Integration Tests</name>
+    <description>In-container integration tests for the Secure Sharing repository extension.</description>
     <packaging>jar</packaging> <!-- Note. this just runs Integration Tests, but it needs to be a JAR otherwise
                                             nothing is compiled (i.e. you cannot set it to pom) -->
 
     <parent>
-        <groupId>org.hyland</groupId>
-        <artifactId>alfresco-secure-sharing</artifactId>
+        <groupId>org.alfresco</groupId>
+        <artifactId>secure-sharing</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
 
@@ -21,8 +21,8 @@
         <!-- Bring in any custom module that should be tested, by default we bring in the Platform JAR module
              that is generated for the AIO project -->
         <dependency>
-            <groupId>org.hyland</groupId>
-            <artifactId>alfresco-secure-sharing-platform</artifactId>
+            <groupId>org.alfresco</groupId>
+            <artifactId>secure-sharing-platform</artifactId>
             <version>1.0-SNAPSHOT</version>
             <scope>test</scope>
         </dependency>

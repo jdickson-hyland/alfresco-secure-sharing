@@ -1,4 +1,4 @@
-package org.hyland.securesharing.service;
+package org.alfresco.securesharing.service;
 
 import org.alfresco.model.ContentModel;
 import org.alfresco.repo.action.executer.MailActionExecuter;
@@ -13,8 +13,8 @@ import org.alfresco.service.cmr.security.PermissionService;
 import org.alfresco.service.namespace.QName;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.hyland.securesharing.model.ShareLink;
-import org.hyland.securesharing.model.ShareLinkRequest;
+import org.alfresco.securesharing.model.ShareLink;
+import org.alfresco.securesharing.model.ShareLinkRequest;
 
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
@@ -77,14 +77,19 @@ public class SecureShareServiceImpl implements SecureShareService {
             link.setAllowedEmails(request.getAllowedEmails());
             plainPassword = generatePassword();
             link.setPasswordHash(hash(token, plainPassword));
+            logger.debug("Secure share link password generated: token=" + token + ", password=" + plainPassword
+                    + ", allowedEmails=" + request.getAllowedEmails());
         }
 
         attributeService.setAttribute((Serializable) link.toMap(), ATTR_SCOPE_1, ATTR_SCOPE_2, token);
-        logger.debug("Share link created: token=" + token + ", node=" + nodeRef);
+        logger.debug("Share link created: token=" + token + ", node=" + nodeRef
+                + ", accessType=" + link.getAccessType() + ", expiryDate=" + link.getExpiryDate()
+                + ", oneTimeUse=" + link.isOneTimeUse());
 
         String shareUrl = buildShareUrl(token);
         link.setShareUrl(shareUrl);
         link.setDocumentName(getNodeName(nodeRef));
+        logger.debug("Share link URL: " + shareUrl + ", documentName=" + link.getDocumentName());
 
         if (request.getAccessType() == ShareLinkRequest.AccessType.SECURE) {
             String nodeName = link.getDocumentName();
@@ -100,6 +105,8 @@ public class SecureShareServiceImpl implements SecureShareService {
     @Override
     @SuppressWarnings("unchecked")
     public ShareLink resolveShareLink(String token, String email, String password) {
+        logger.debug("Resolve share link request: token=" + token + ", email=" + email
+                + ", passwordProvided=" + (password != null && !password.isEmpty()));
         Serializable raw = attributeService.getAttribute(ATTR_SCOPE_1, ATTR_SCOPE_2, token);
         if (raw == null) {
             throw new SecureSharingException(SecureSharingException.ErrorCode.NOT_FOUND,
@@ -138,6 +145,9 @@ public class SecureShareServiceImpl implements SecureShareService {
         NodeRef nodeRef = new NodeRef(link.getNodeRef());
         populateDocumentMetadata(link, nodeRef);
 
+        logger.debug("Share link resolved: token=" + token + ", node=" + link.getNodeRef()
+                + ", documentName=" + link.getDocumentName() + ", mimeType=" + link.getMimeType()
+                + ", size=" + link.getSize());
         return link;
     }
 

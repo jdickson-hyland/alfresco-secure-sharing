@@ -1,10 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>org.hyland</groupId>
-  <artifactId>alfresco-secure-sharing</artifactId>
+  <groupId>org.alfresco</groupId>
+  <artifactId>secure-sharing</artifactId>
   <version>1.0-SNAPSHOT</version>
-  <name>AIO - SDK 4.11.0</name>
-  <description>All-In-One (AIO) project for SDK 4.11.0</description>
+  <name>Secure Sharing</name>
+  <description>Alfresco All-In-One project providing secure, time-limited external sharing of repository content via share links (ACS 25.1.0, SDK 4.11.0).</description>
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <organization>
+    <name>Hyland Software, Inc.</name>
+    <url>https://www.hyland.com</url>
+  </organization>
   <packaging>pom</packaging>
   <prerequisites>
     <maven>3.3.0</maven>
@@ -29,7 +43,7 @@
     <!-- Environment configuration properties -->
     <share.port>8180</share.port>
     <share.debug.port>9898</share.debug.port>
-    <acs.host>alfresco-secure-sharing-acs</acs.host>
+    <acs.host>secure-sharing-acs</acs.host>
     <acs.port>8080</acs.port>
     <acs.debug.port>8888</acs.debug.port>
     <postgres.port>5555</postgres.port>
@@ -458,10 +472,10 @@
     </pluginRepository>
   </pluginRepositories>
   <modules>
-    <module>alfresco-secure-sharing-platform</module>
-    <module>alfresco-secure-sharing-share</module>
-    <module>alfresco-secure-sharing-integration-tests</module>
-    <module>alfresco-secure-sharing-platform-docker</module>
-    <module>alfresco-secure-sharing-share-docker</module>
+    <module>secure-sharing-platform</module>
+    <module>secure-sharing-share</module>
+    <module>secure-sharing-integration-tests</module>
+    <module>secure-sharing-platform-docker</module>
+    <module>secure-sharing-share-docker</module>
   </modules>
 </project>

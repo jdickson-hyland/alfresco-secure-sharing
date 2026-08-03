@@ -2,25 +2,32 @@
 
 export COMPOSE_FILE_PATH="${PWD}/target/classes/docker/docker-compose.yml"
 
-if [ -z "${M2_HOME}" ]; then
-  export MVN_EXEC="mvn"
+# Build via dmvn by default so the local Maven repo lives in a Docker volume,
+# never on the host filesystem. Set DOCKER_MVN=false to use a host mvn instead.
+if [ "${DOCKER_MVN}" = "false" ]; then
+  if [ -z "${M2_HOME}" ]; then
+    export MVN_EXEC="mvn"
+  else
+    export MVN_EXEC="${M2_HOME}/bin/mvn"
+  fi
 else
-  export MVN_EXEC="${M2_HOME}/bin/mvn"
+  # Prefer a global `dmvn` on PATH; fall back to one in the project root.
+  export MVN_EXEC="$(command -v dmvn || echo "${PWD}/dmvn")"
 fi
 
 start() {
-    docker volume create alfresco-secure-sharing-acs-volume
-    docker volume create alfresco-secure-sharing-db-volume
-    docker volume create alfresco-secure-sharing-ass-volume
+    docker volume create secure-sharing-acs-volume
+    docker volume create secure-sharing-db-volume
+    docker volume create secure-sharing-ass-volume
     docker compose -f "$COMPOSE_FILE_PATH" up --build -d
 }
 
 start_share() {
-    docker compose -f "$COMPOSE_FILE_PATH" up --build -d alfresco-secure-sharing-share
+    docker compose -f "$COMPOSE_FILE_PATH" up --build -d secure-sharing-share
 }
 
 start_acs() {
-    docker compose -f "$COMPOSE_FILE_PATH" up --build -d alfresco-secure-sharing-acs
+    docker compose -f "$COMPOSE_FILE_PATH" up --build -d secure-sharing-acs
 }
 
 down() {
@@ -30,9 +37,9 @@ down() {
 }
 
 purge() {
-    docker volume rm -f alfresco-secure-sharing-acs-volume
-    docker volume rm -f alfresco-secure-sharing-db-volume
-    docker volume rm -f alfresco-secure-sharing-ass-volume
+    docker volume rm -f secure-sharing-acs-volume
+    docker volume rm -f secure-sharing-db-volume
+    docker volume rm -f secure-sharing-ass-volume
 }
 
 build() {
@@ -40,15 +47,15 @@ build() {
 }
 
 build_share() {
-    docker compose -f "$COMPOSE_FILE_PATH" kill alfresco-secure-sharing-share
-    yes | docker compose -f "$COMPOSE_FILE_PATH" rm -f alfresco-secure-sharing-share
-    $MVN_EXEC clean package -pl alfresco-secure-sharing-share,alfresco-secure-sharing-share-docker
+    docker compose -f "$COMPOSE_FILE_PATH" kill secure-sharing-share
+    yes | docker compose -f "$COMPOSE_FILE_PATH" rm -f secure-sharing-share
+    $MVN_EXEC clean package -pl secure-sharing-share,secure-sharing-share-docker
 }
 
 build_acs() {
-    docker compose -f "$COMPOSE_FILE_PATH" kill alfresco-secure-sharing-acs
-    yes | docker compose -f "$COMPOSE_FILE_PATH" rm -f alfresco-secure-sharing-acs
-    $MVN_EXEC clean package -pl alfresco-secure-sharing-integration-tests,alfresco-secure-sharing-platform,alfresco-secure-sharing-platform-docker
+    docker compose -f "$COMPOSE_FILE_PATH" kill secure-sharing-acs
+    yes | docker compose -f "$COMPOSE_FILE_PATH" rm -f secure-sharing-acs
+    $MVN_EXEC clean package -pl secure-sharing-integration-tests,secure-sharing-platform,secure-sharing-platform-docker
 }
 
 tail() {
@@ -60,11 +67,11 @@ tail_all() {
 }
 
 prepare_test() {
-    $MVN_EXEC verify -DskipTests=true -pl alfresco-secure-sharing-platform,alfresco-secure-sharing-integration-tests,alfresco-secure-sharing-platform-docker
+    $MVN_EXEC verify -DskipTests=true -pl secure-sharing-platform,secure-sharing-integration-tests,secure-sharing-platform-docker
 }
 
 test() {
-    $MVN_EXEC verify -pl alfresco-secure-sharing-platform,alfresco-secure-sharing-integration-tests
+    $MVN_EXEC verify -pl secure-sharing-platform,secure-sharing-integration-tests
 }
 
 case "$1" in

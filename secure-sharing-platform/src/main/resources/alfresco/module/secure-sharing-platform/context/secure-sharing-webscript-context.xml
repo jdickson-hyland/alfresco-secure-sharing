@@ -4,16 +4,16 @@
        xsi:schemaLocation="http://www.springframework.org/schema/beans
           http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
 
-    <bean id="webscript.org.hyland.securesharing.create-share-link.post"
-          class="org.hyland.securesharing.webscript.CreateShareLinkWebScript"
+    <bean id="webscript.org.alfresco.securesharing.create-share-link.post"
+          class="org.alfresco.securesharing.webscript.CreateShareLinkWebScript"
           parent="webscript">
-        <property name="secureShareService" ref="org.hyland.securesharing.SecureShareService" />
+        <property name="secureShareService" ref="org.alfresco.securesharing.SecureShareService" />
     </bean>
 
-    <bean id="webscript.org.hyland.securesharing.resolve-share-link.get"
-          class="org.hyland.securesharing.webscript.ResolveShareLinkWebScript"
+    <bean id="webscript.org.alfresco.securesharing.resolve-share-link.get"
+          class="org.alfresco.securesharing.webscript.ResolveShareLinkWebScript"
           parent="webscript">
-        <property name="secureShareService" ref="org.hyland.securesharing.SecureShareService" />
+        <property name="secureShareService" ref="org.alfresco.securesharing.SecureShareService" />
     </bean>
 
 </beans>

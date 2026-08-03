@@ -4,8 +4,8 @@
        xsi:schemaLocation="http://www.springframework.org/schema/beans
           http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
 
-    <bean id="org.hyland.securesharing.SecureShareService"
-          class="org.hyland.securesharing.service.SecureShareServiceImpl">
+    <bean id="org.alfresco.securesharing.SecureShareService"
+          class="org.alfresco.securesharing.service.SecureShareServiceImpl">
         <property name="nodeService"       ref="NodeService" />
         <property name="attributeService"  ref="AttributeService" />
         <property name="actionService"     ref="ActionService" />

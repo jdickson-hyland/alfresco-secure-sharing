@@ -1,10 +1,10 @@
-package org.hyland.securesharing.webscript;
+package org.alfresco.securesharing.webscript;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.hyland.securesharing.model.ShareLink;
-import org.hyland.securesharing.service.SecureShareService;
-import org.hyland.securesharing.service.SecureSharingException;
+import org.alfresco.securesharing.model.ShareLink;
+import org.alfresco.securesharing.service.SecureShareService;
+import org.alfresco.securesharing.service.SecureSharingException;
 import org.springframework.extensions.webscripts.Cache;
 import org.springframework.extensions.webscripts.DeclarativeWebScript;
 import org.springframework.extensions.webscripts.Status;
@@ -35,15 +35,21 @@ public class ResolveShareLinkWebScript extends DeclarativeWebScript {
         if (token == null || token.isEmpty()) {
             status.setCode(Status.STATUS_BAD_REQUEST);
             status.setMessage("Token is required");
+            logger.debug("Resolve share link rejected: missing token");
             return buildErrorModel(status);
         }
 
         String email    = req.getParameter("email");
         String password = req.getParameter("password");
 
+        logger.debug("GET /api/secure-sharing/share-links/{token}: token=" + token
+                + ", email=" + email + ", passwordProvided=" + (password != null && !password.isEmpty()));
+
         try {
             ShareLink link = secureShareService.resolveShareLink(token, email, password);
             cache.setNeverCache(true);
+            logger.debug("Resolve share link response [200]: token=" + token
+                    + ", node=" + link.getNodeRef() + ", documentName=" + link.getDocumentName());
             return buildSuccessModel(link);
         } catch (SecureSharingException e) {
             return handleServiceException(e, status);

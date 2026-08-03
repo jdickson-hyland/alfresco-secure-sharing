@@ -14,11 +14,11 @@
    -->
 
    <!-- Add module specific messages and labels -->
-   <bean id="org.hyland.alfresco-secure-sharing-share.resources"
+   <bean id="org.alfresco.secure-sharing-share.resources"
          class="org.springframework.extensions.surf.util.ResourceBundleBootstrapComponent">
       <property name="resourceBundles">
          <list>
-            <value>alfresco.web-extension.messages.alfresco-secure-sharing-share</value>
+            <value>alfresco.web-extension.messages.secure-sharing-share</value>
          </list>
       </property>
    </bean>

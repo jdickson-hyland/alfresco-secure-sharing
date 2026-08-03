@@ -79,16 +79,16 @@ echo "Usage: %0 {build_start|start|stop|purge|tail|reload_share|reload_acs|build
 EXIT /B %ERRORLEVEL%
 
 :start
-    docker volume create alfresco-secure-sharing-acs-volume
-    docker volume create alfresco-secure-sharing-db-volume
-    docker volume create alfresco-secure-sharing-ass-volume
+    docker volume create secure-sharing-acs-volume
+    docker volume create secure-sharing-db-volume
+    docker volume create secure-sharing-ass-volume
     docker compose -f "%COMPOSE_FILE_PATH%" up --build -d
 EXIT /B 0
 :start_share
-    docker compose -f "%COMPOSE_FILE_PATH%" up --build -d alfresco-secure-sharing-share
+    docker compose -f "%COMPOSE_FILE_PATH%" up --build -d secure-sharing-share
 EXIT /B 0
 :start_acs
-    docker compose -f "%COMPOSE_FILE_PATH%" up --build -d alfresco-secure-sharing-acs
+    docker compose -f "%COMPOSE_FILE_PATH%" up --build -d secure-sharing-acs
 EXIT /B 0
 :down
     if exist "%COMPOSE_FILE_PATH%" (
@@ -99,14 +99,14 @@ EXIT /B 0
 	call %MVN_EXEC% clean package
 EXIT /B 0
 :build_share
-    docker compose -f "%COMPOSE_FILE_PATH%" kill alfresco-secure-sharing-share
-    docker compose -f "%COMPOSE_FILE_PATH%" rm -f alfresco-secure-sharing-share
-	call %MVN_EXEC% clean package -pl alfresco-secure-sharing-share,alfresco-secure-sharing-share-docker
+    docker compose -f "%COMPOSE_FILE_PATH%" kill secure-sharing-share
+    docker compose -f "%COMPOSE_FILE_PATH%" rm -f secure-sharing-share
+	call %MVN_EXEC% clean package -pl secure-sharing-share,secure-sharing-share-docker
 EXIT /B 0
 :build_acs
-    docker compose -f "%COMPOSE_FILE_PATH%" kill alfresco-secure-sharing-acs
-    docker compose -f "%COMPOSE_FILE_PATH%" rm -f alfresco-secure-sharing-acs
-	call %MVN_EXEC% clean package -pl alfresco-secure-sharing-integration-tests,alfresco-secure-sharing-platform,alfresco-secure-sharing-platform-docker
+    docker compose -f "%COMPOSE_FILE_PATH%" kill secure-sharing-acs
+    docker compose -f "%COMPOSE_FILE_PATH%" rm -f secure-sharing-acs
+	call %MVN_EXEC% clean package -pl secure-sharing-integration-tests,secure-sharing-platform,secure-sharing-platform-docker
 EXIT /B 0
 :tail
     docker compose -f "%COMPOSE_FILE_PATH%" logs -f
@@ -115,13 +115,13 @@ EXIT /B 0
     docker compose -f "%COMPOSE_FILE_PATH%" logs --tail="all"
 EXIT /B 0
 :prepare-test
-    call %MVN_EXEC% verify -DskipTests=true -pl alfresco-secure-sharing-platform,alfresco-secure-sharing-integration-tests,alfresco-secure-sharing-platform-docker
+    call %MVN_EXEC% verify -DskipTests=true -pl secure-sharing-platform,secure-sharing-integration-tests,secure-sharing-platform-docker
 EXIT /B 0
 :test
-    call %MVN_EXEC% verify -pl alfresco-secure-sharing-platform,alfresco-secure-sharing-integration-tests
+    call %MVN_EXEC% verify -pl secure-sharing-platform,secure-sharing-integration-tests
 EXIT /B 0
 :purge
-    docker volume rm -f alfresco-secure-sharing-acs-volume
-    docker volume rm -f alfresco-secure-sharing-db-volume
-    docker volume rm -f alfresco-secure-sharing-ass-volume
+    docker volume rm -f secure-sharing-acs-volume
+    docker volume rm -f secure-sharing-db-volume
+    docker volume rm -f secure-sharing-ass-volume
 EXIT /B 0
